@@ -1,0 +1,30 @@
+[project]
+name = "choultry-bookings"
+version = "0.1.0"
+description = "Choultry Booking Service"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "alembic>=1.18.4",
+    "asyncmy>=0.2.11",
+    "fastapi[standard]>=0.136.1",
+    "httpx>=0.28.1",
+    "opencv-python>=4.13.0.92",
+    "pillow>=12.2.0",
+    "pydantic>=2.13.3",
+    "pydantic-settings>=2.14.0",
+    "pymupdf>=1.27.2.3",
+    "pytest>=9.0.3",
+    "pytest-asyncio>=1.3.0",
+    "python-dotenv>=1.2.2",
+    "pyzbar>=0.1.9",
+    "redis>=7.4.0",
+    "rq>=2.8.0",
+    "sqlalchemy>=2.0.49",
+    "uvicorn>=0.46.0",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+asyncio_mode = "auto"
