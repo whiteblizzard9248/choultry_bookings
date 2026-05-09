@@ -6,6 +6,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.models.time_slot import TimeSlot
 from app.models.booking_item import BookingItem
 from app.models.blocked_date import BlockedDate
+from app.services.slot_rules import SlotRuleEngine
 
 
 class AvailabilityService:
@@ -51,8 +52,10 @@ class AvailabilityService:
         # -----------------------------
         response_slots = []
 
+        slot_availability = SlotRuleEngine.apply_availability_rules(slots,booked_slot_ids)
+
         for slot in slots:
-            available = (slot.id not in booked_slot_ids) and not is_blocked
+            available = (slot_availability.get(slot.id, False)and not is_blocked)
 
             response_slots.append({
                 "time_slot_id": slot.id,
@@ -127,9 +130,10 @@ class AvailabilityService:
             booked_slots = bookings_map.get(current, set())
 
             slot_list = []
+            slot_availability = SlotRuleEngine.apply_availability_rules(slots,booked_slots)
 
             for slot_id, name in slot_map.items():
-                available = (slot_id not in booked_slots) and not is_blocked
+                available = (slot_availability.get(slot_id, False) and not is_blocked)
 
                 slot_list.append({
                     "time_slot_id": slot_id,

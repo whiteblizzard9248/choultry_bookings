@@ -27,7 +27,7 @@ class Booking(Base):
     # confirmed / cancelled / completed
 
     created_at: Mapped[datetime] = mapped_column(DateTime, default=datetime.now(UTC))
-    updated_at: Mapped[datetime | None] = mapped_column(DateTime)
+    updated_at: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
     updated_by: Mapped[int | None] = mapped_column(Integer, nullable=True)
 
     customer: Mapped["Customer"] = relationship("Customer")

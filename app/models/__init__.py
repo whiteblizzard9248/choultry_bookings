@@ -6,3 +6,4 @@ from .payment import Payment
 from .time_slot import TimeSlot
 from .blocked_date import BlockedDate
 from .booking_person import BookingPerson
+from .aadhaar_job import AadhaarJob

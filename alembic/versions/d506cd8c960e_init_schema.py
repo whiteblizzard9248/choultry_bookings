@@ -58,7 +58,7 @@ def upgrade() -> None:
     sa.Column('status', sa.Enum('DRAFT', 'PENDING_CONFIRMATION', 'CONFIRMED', 'CANCELLED', 'COMPLETED', name='bookingstatus'), nullable=False),
     sa.Column('created_at', sa.DateTime(), nullable=False),
     sa.Column('updated_at', sa.DateTime(), nullable=True),
-    sa.Column('updated_by', sa.Integer(), nullable=False),
+    sa.Column('updated_by', sa.Integer(), nullable=True),
     sa.ForeignKeyConstraint(['customer_id'], ['customers.id'], ),
     sa.PrimaryKeyConstraint('id')
     )
@@ -80,8 +80,8 @@ def upgrade() -> None:
     sa.Column('full_name', sa.String(length=100), nullable=False),
     sa.Column('role', sa.Enum('BRIDE', 'GROOM', 'OTHER', name='personrole'), nullable=False),
     sa.Column('id_proof_type', sa.String(length=50), nullable=False),
-    sa.Column('id_proof_number', sa.String(length=50), nullable=False),
-    sa.Column('id_proof_file', sa.String(length=255), nullable=False),
+    sa.Column('id_proof_number', sa.String(length=50), nullable=True),
+    sa.Column('id_proof_file', sa.String(length=255), nullable=True),
     sa.ForeignKeyConstraint(['booking_id'], ['bookings.id'], ),
     sa.PrimaryKeyConstraint('id')
     )

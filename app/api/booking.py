@@ -34,30 +34,6 @@ async def create_booking(
 
 
 # -----------------------------
-# GET LIST
-# -----------------------------
-@router.get("", response_model=PaginatedResponse[BookingResponse])
-async def list_all_bookings(
-    db: AsyncSession = Depends(get_db),
-    limit: int = Query(10, gt=0, le=100),
-    offset: int = Query(0),
-    status: BookingStatus | None = None,
-    hall_id: int | None = None,
-    from_date: date | None = None,
-    to_date: date | None = None,
-):
-    return await BookingQueryService.list(
-        db,
-        limit=limit,
-        offset=offset,
-        status=status,
-        hall_id=hall_id,
-        from_date=from_date,
-        to_date=to_date,
-    )
-
-
-# -----------------------------
 # GET SINGLE
 # -----------------------------
 @router.get("/{booking_id}", response_model=BookingResponse)
@@ -151,7 +127,7 @@ async def upload_aadhaar_async(
     )
 
 
-@router.get("/v2/", response_model=PaginatedResponse[BookingResponse])
+@router.get("", response_model=PaginatedResponse[BookingResponse])
 async def list_bookings(
     db: AsyncSession = Depends(get_db),
     limit: int = Query(10, gt=0, le=100),

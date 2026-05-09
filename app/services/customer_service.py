@@ -50,7 +50,7 @@ class CustomerService:
         if search:
             query = query.where(
                 or_(
-                    Customer.name.ilike(f"%{search}%"),
+                    Customer.fullname.ilike(f"%{search}%"),
                     Customer.phone.ilike(f"%{search}%"),
                     Customer.email.ilike(f"%{search}%"),
                 )

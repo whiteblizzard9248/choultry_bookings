@@ -17,7 +17,7 @@ class BookingPerson(Base):
     role: Mapped[PersonRole] = mapped_column(Enum(PersonRole), nullable=False)
 
     id_proof_type: Mapped[str] = mapped_column(String(50))  # aadhar
-    id_proof_number: Mapped[str] = mapped_column(String(50))
-    id_proof_file: Mapped[str] = mapped_column(String(255))  # path to uploaded file
+    id_proof_number: Mapped[str] = mapped_column(String(50), nullable=True)
+    id_proof_file: Mapped[str] = mapped_column(String(255), nullable=True)  # path to uploaded file
 
     booking: Mapped["Booking"] = relationship("Booking")

@@ -25,7 +25,6 @@ async def list_customers(
     limit: int = Query(20, le=100),
     offset: int = Query(0),
     search: str | None = None,
-    min_capacity: int | None = None,
 ):
     return await CustomerService.list(
         db,

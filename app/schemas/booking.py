@@ -17,30 +17,10 @@ class BookingCreate(BaseModel):
     dates: List[date] = Field(..., min_length=1)
 
     persons: List[BookingPersonCreate] = Field(default_factory=list)
-
-    # -----------------------------
-    # CROSS-FIELD VALIDATION
-    # -----------------------------
-    @model_validator(mode="after")
-    def validate_marriage_rules(self):
-        if self.booking_type != BookingType.MARRIAGE:
-            return self
-
-        bride = next((p for p in self.persons if p.role == PersonRole.BRIDE), None)
-        groom = next((p for p in self.persons if p.role == PersonRole.GROOM), None)
-
-        if not bride or not groom:
-            raise ValueError("Bride and Groom are required for marriage booking")
-
-        for person in [bride, groom]:
-            if person.id_proof_type != "aadhar" or not person.id_proof_number:
-                raise ValueError("Aadhaar is mandatory for bride and groom")
-
-        return self
     
 class BookingItemResponse(BaseModel):
     hall_id: int
-    date: date
+    booking_date: date
     time_slot_id: int
 
     class Config:

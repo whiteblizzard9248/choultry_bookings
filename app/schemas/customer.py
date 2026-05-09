@@ -5,20 +5,20 @@ from typing import Optional
 
 
 class CustomerCreate(BaseModel):
-    name: str
+    fullname: str
     phone: str
     email: Optional[EmailStr] = None
 
 
 class CustomerUpdate(BaseModel):
-    name: Optional[str] = None
+    fullname: Optional[str] = None
     phone: Optional[str] = None
     email: Optional[EmailStr] = None
 
 
 class CustomerResponse(BaseModel):
     id: int
-    name: str
+    fullname: str
     phone: str
     email: Optional[str]
 

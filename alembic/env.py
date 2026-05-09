@@ -1,19 +1,24 @@
 import asyncio
 from logging.config import fileConfig
 import os
+from pathlib import Path
+import sys
 
 from sqlalchemy import pool
 from sqlalchemy.engine import Connection
 from sqlalchemy.ext.asyncio import async_engine_from_config
 
-from app.core.database import Base
-from app.models import *
+
 
 from alembic import context
 
+root_dir = Path(__file__).resolve().parents[1] 
+sys.path.append(str(root_dir))
 
-from dotenv import load_dotenv
-load_dotenv()
+# 2. Import your settings object
+from app.core.config import settings
+from app.core.database import Base
+from app.models import *
 # this is the Alembic Config object, which provides
 # access to the values within the .ini file in use.
 config = context.config
@@ -22,6 +27,8 @@ config = context.config
 # This line sets up loggers basically.
 if config.config_file_name is not None:
     fileConfig(config.config_file_name)
+
+config.set_main_option("sqlalchemy.url", settings.database_url)
 
 # add your model's MetaData object here
 # for 'autogenerate' support
@@ -33,6 +40,7 @@ target_metadata = Base.metadata
 # can be acquired:
 # my_important_option = config.get_main_option("my_important_option")
 # ... etc.
+
 
 
 def run_migrations_offline() -> None:
@@ -48,7 +56,7 @@ def run_migrations_offline() -> None:
 
     """
 
-    url = os.getenv("DATABASE_URL", config.get_main_option("sqlalchemy.url"))
+    url = settings.database_url
     context.configure(
         url=url,
         target_metadata=target_metadata,
